@@ -33,7 +33,10 @@ const files = {
   LICENSES_HERE:
     '\n' +
     [
-      read('NOTICE.md'),
+      read('assets/NOTICE.md'),
+      'Original game and build code',
+      read('LICENSE'),
+      'Third-party notices',
       read(phaser + 'LICENSE.md'),
       read(dependencies + 'eventemitter3/LICENSE'),
       read(font + 'LICENSE'),

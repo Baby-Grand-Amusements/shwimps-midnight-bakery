@@ -2,7 +2,7 @@
   "name": "shwimps-midnight-bakery",
   "version": "1.0.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "A cozy pixel-art bakery game. Carry treats, dodge jam spills and serve a royal tray to Catherine.",
   "repository": "github:dills122/shwimps-midnight-bakery",
   "scripts": {

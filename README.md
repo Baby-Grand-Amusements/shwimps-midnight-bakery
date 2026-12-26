@@ -1,6 +1,6 @@
 # Shwimp’s Midnight Bakery · Tray Dash
 
-**[Play in your browser](https://dills122.github.io/shwimps-midnight-bakery/)** · [Deployment status](https://github.com/dills122/shwimps-midnight-bakery/actions/workflows/pages.yml)
+**[Play in your browser](https://dills122.github.io/shwimps-midnight-bakery/)** · [Download for offline play](https://github.com/dills122/shwimps-midnight-bakery/releases/latest/download/shwimps-midnight-bakery.html) · [Deployment status](https://github.com/dills122/shwimps-midnight-bakery/actions/workflows/pages.yml)
 
 Shwimp promised the entire village a midnight snack. Catherine, her big sister and CEO, has authorized the use of both paws.
 
@@ -30,7 +30,11 @@ Every delivery recharges your dash. Scores and audio preferences stay in your br
 - Stop at the wrong cat with a loaded tray and your next tip drops by 25 coins. You keep your treats. The penalty cannot stack, and passing by is safe.
 - Finish without sticky paws or wrong stops for a **Spotless** shift. Earn 5 coins per second saved under a minute in the regular shift, or 10 per second left in Late rush.
 
-## Build and play offline
+## Play offline
+
+[Download the standalone HTML file](https://github.com/dills122/shwimps-midnight-bakery/releases/latest/download/shwimps-midnight-bakery.html) and open it in a desktop browser. You can play without installing anything. The offline and hosted games keep separate saves.
+
+## Build from source
 
 Use Node.js 22 and npm. Run these commands from the repository root.
 
@@ -54,10 +58,14 @@ Open `dist/index.html` in a browser. That one file includes the sprites, soundtr
 
 [GitHub Actions](.github/workflows/pages.yml) checks pull requests targeting `main`. Pushes to `main` build the game and publish the contents of `dist/` to GitHub Pages. You can also run the workflow manually from `main`. To deploy a fork, select **GitHub Actions** under **Settings → Pages**.
 
-## Credits and rights
+## Credits
 
 - Shwimp and the cat sprites come from the Shwimp Valley v1 collection, used with permission.
 - **Oven Mittens** is an original instrumental made with Sound and edited into a 40-second loop.
 - [Phaser](https://phaser.io/) and [EventEmitter3](https://github.com/primus/eventemitter3) use the MIT license. [Jersey 10](https://github.com/scfried/soft-type-jersey) uses the SIL Open Font License 1.1. The standalone game includes their license texts.
 
-See [NOTICE.md](NOTICE.md) for the rights notice. No additional reuse rights are granted for the original game, artwork, music or gameplay screenshot.
+## License
+
+The [MIT License](LICENSE) covers the original game code in [src/](src/) and the build script in [scripts/](scripts/).
+
+**Artwork and music are excluded.** The [asset notice](assets/NOTICE.md) covers the artwork, Shwimp characters, soundtrack and gameplay screenshot, including copies embedded in the standalone game. If you adapt the code, use your own artwork and music or obtain permission from the rights holders.
