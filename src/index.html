@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Shwimp’s Midnight Bakery · Tray Dash</title>
+    <style>
+      @font-face {
+        font-family: Jersey;
+        src: url(data:font/woff2;base64,FONT_HERE);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --cream: #fff3ce;
+        --gold: #ffcf60;
+        --mint: #91efad;
+        --edge: #a95547;
+        --maroon: #5c2834;
+        --ink: #210f22;
+        --u: 2px;
+      }
+      body {
+        margin: 0;
+        background-color: #260f23;
+        color: var(--cream);
+        font-family: Jersey, monospace;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+        overflow: hidden;
+        background-image: radial-gradient(ellipse at center, #8c4535 0%, #481c2c99 60%, #210e20 100%),
+          repeating-linear-gradient(90deg, transparent 0 18px, #a854501e 18px 37px),
+          repeating-linear-gradient(0deg, transparent 0 18px, #a854501e 18px 37px);
+      }
+      main {
+        position: relative;
+        font-size: var(--u);
+      }
+      header,
+      footer,
+      .row,
+      .stat,
+      .identity,
+      .hud,
+      .title {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        height: 27em;
+        padding: 0 0 3em;
+      }
+      .title {
+        gap: 2em;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+        font-weight: 400;
+      }
+      h1 {
+        font-size: 14.8em;
+        line-height: 0.86;
+        letter-spacing: -0.012em;
+        text-shadow: 0 0.075em #ac4b49, 0 0.14em var(--ink);
+        white-space: nowrap;
+      }
+      b,
+      strong {
+        color: var(--gold);
+        font-weight: 400;
+      }
+      h1 b {
+        text-shadow: 0 0.075em #ae4b28, 0 0.14em var(--ink);
+      }
+      canvas {
+        image-rendering: pixelated;
+        display: block;
+      }
+      #bakercat {
+        width: 26em;
+      }
+      .actions {
+        display: flex;
+        gap: 3.5em;
+        align-items: center;
+      }
+      .hud,
+      button,
+      .paper {
+        border: none;
+        box-shadow: 0 0 0 1em var(--ink), 0 2em var(--ink), inset 0 0 0 1em var(--edge),
+          inset 0 -2em #371629;
+        background: var(--maroon);
+        border-radius: 3em;
+      }
+      .hud {
+        padding: 0 1em;
+        gap: 1em;
+      }
+      .stat {
+        height: 17em;
+        gap: 1.8em;
+        justify-content: center;
+        padding: 0 2em;
+      }
+      .stat + .stat {
+        padding-left: 1.4em;
+      }
+      .stat + .stat::before {
+        content: '';
+        background: #97493f;
+        width: 1em;
+        height: 8em;
+        margin-right: 1em;
+      }
+      .stat canvas {
+        width: 12em;
+      }
+      .stat span {
+        font-size: 10em;
+        line-height: 1;
+        text-shadow: 0 0.09em #271223;
+        min-width: 1.85em;
+        white-space: nowrap;
+      }
+      #score {
+        color: var(--gold);
+      }
+      #clock {
+        min-width: 1.92em;
+      }
+      #clock.low {
+        color: #ff886f;
+      }
+      button,
+      input {
+        font-size: inherit;
+        font-family: inherit;
+        cursor: pointer;
+        color: inherit;
+        padding: 0;
+        margin: 0;
+        touch-action: manipulation;
+      }
+      button {
+        width: 17em;
+        height: 17em;
+        display: grid;
+        place-items: center;
+      }
+      button canvas {
+        width: 10em;
+      }
+      button:hover {
+        background: #743444;
+      }
+      button:active {
+        transform: translateY(1em);
+      }
+      :focus-visible {
+        outline: 2px solid #fff6b3;
+        outline-offset: 4px;
+      }
+      #frame {
+        position: relative;
+        background: #683136;
+        overflow: hidden;
+        border-radius: 2em;
+        box-shadow: 0 0 0 1em #351422, 0 0 0 2em #e99452, 0 0 0 3em #732e32, 0 0 0 4em #200c19,
+          0 3em 0 4em #1b0b17;
+      }
+      #board,
+      #playfield,
+      #panel {
+        position: absolute;
+        inset: 0;
+      }
+      #board {
+        font-size: var(--s);
+        bottom: auto;
+      }
+      #playfield canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #playfield {
+        pointer-events: none;
+      }
+      #board {
+        cursor: crosshair;
+        touch-action: none;
+      }
+      #dash {
+        width: 49em;
+        background: #146753;
+        box-shadow: 0 0 0 1em var(--ink), 0 2em var(--ink), inset 0 0 0 1em #8ddd92, inset 0 -2em #0a413c;
+      }
+      #dash.cool {
+        background: #75424a;
+        box-shadow: 0 0 0 1em var(--ink), inset 0 0 0 1em var(--edge);
+      }
+      #dash:hover:not(.cool) {
+        background: #238568;
+      }
+      #dash span {
+        font-size: 10em;
+      }
+      #legend {
+        white-space: nowrap;
+      }
+      #legend b {
+        background: var(--cream);
+        color: var(--maroon);
+        border-radius: 0.14em;
+        padding: 0 0.25em;
+        box-shadow: 0 0.1em #b35839;
+      }
+      .touch {
+        display: none;
+      }
+      @media (pointer: coarse), (max-width: 680px) {
+        .touch {
+          display: inline;
+        }
+        .keys {
+          display: none;
+        }
+      }
+      #panel {
+        display: grid;
+        place-items: center;
+        background: #210e22b8;
+        z-index: 4;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .paper {
+        width: 237em;
+        text-align: center;
+        padding: 9em 12em 12em;
+        box-shadow: 0 0 0 1em #ffd071, 0 0 0 3em #2b1121, 0 3em 0 3em #160e1e, inset 0 0 0 1em #aa5242;
+      }
+      #friends {
+        width: 172em;
+        margin: 0 auto 2em;
+      }
+      h2 {
+        font-size: 18em;
+        color: var(--gold);
+        text-shadow: 0 0.09em #b24132, 0 0.16em var(--ink);
+        line-height: 0.94;
+      }
+      .paper p {
+        font-size: 9.8em;
+        line-height: 1.04;
+        margin: 0.6em 0;
+      }
+      .paper button {
+        width: auto;
+        min-width: 81em;
+        padding: 0 6em;
+        height: 18em;
+      }
+      .paper button span {
+        font-size: 10.5em;
+      }
+      #again {
+        background: #ffd36e;
+        color: #592023;
+        box-shadow: 0 0 0 1em #311121, 0 2em var(--ink), inset 0 1em #fff4a9, inset 0 -2em #d67238;
+      }
+      #again:hover {
+        background: #ffea98;
+      }
+      .paper .actions {
+        justify-content: center;
+        gap: 6em;
+        margin-top: 9em;
+      }
+      #soundWrap {
+        position: relative;
+      }
+      #soundBox {
+        position: absolute;
+        z-index: 6;
+        top: calc(100% + 5em);
+        right: 0;
+        padding: 4em 6em 6em;
+        width: 94em;
+        min-width: 162px;
+      }
+      #soundBox label {
+        font-size: max(8em, 16px);
+      }
+      #soundBox input {
+        accent-color: var(--gold);
+        width: 100%;
+        height: max(10em, 24px);
+        touch-action: none;
+      }
+      #soundBox button {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+        height: max(12em, 30px);
+      }
+      #soundBox span {
+        font-size: max(8em, 16px);
+      }
+      footer {
+        height: 28em;
+        padding: 5em 0 0;
+        gap: 2em;
+      }
+      .identity {
+        gap: 3em;
+      }
+      #CEO {
+        width: 26em;
+      }
+      #name {
+        font-size: 8em;
+        color: var(--gold);
+        line-height: 1;
+      }
+      #say {
+        font-size: 9.4em;
+        line-height: 1.02;
+        text-shadow: 0 0.08em #160b19;
+      }
+      #legend {
+        display: flex;
+        align-items: center;
+        gap: 3em;
+      }
+      #legend span {
+        font-size: 8.7em;
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .paper {
+          font-size: 1.3em;
+        }
+        #say {
+          font-size: 11.5em;
+        }
+        #name {
+          font-size: 10em;
+        }
+        #legend span {
+          font-size: 10em;
+        }
+        #bakercat {
+          width: 28em;
+        }
+        h1 {
+          font-size: 17.5em;
+        }
+        .actions {
+          gap: 5em;
+        }
+        header button,
+        .stat {
+          height: 21em;
+        }
+        header button {
+          width: 21em;
+        }
+        .stat span {
+          font-size: 12em;
+        }
+      }
+      @media (max-width: 680px) and (orientation: portrait) {
+        main {
+          font-size: clamp(1.5px, 0.48vw, 2.8px);
+        }
+        header {
+          height: auto;
+          flex-direction: column;
+          gap: 7em;
+          padding-bottom: 10em;
+        }
+        h1 {
+          font-size: 16em;
+        }
+        .stat,
+        button {
+          height: 21em;
+        }
+        button {
+          width: 21em;
+        }
+        footer {
+          height: auto;
+          flex-direction: column;
+          gap: 8em;
+          padding-top: 10em;
+        }
+        #say {
+          font-size: 11em;
+          max-width: 15em;
+        }
+        #name {
+          font-size: 10em;
+        }
+        #legend span {
+          font-size: 10em;
+        }
+        #panel {
+          position: fixed;
+        }
+        .paper {
+          width: 88vw;
+        }
+        #friends {
+          width: 70vw;
+        }
+        .paper .actions {
+          gap: 4em;
+        }
+        .paper button {
+          min-width: 0;
+          width: 74em;
+          height: 22em;
+        }
+        .paper p {
+          font-size: 11.4em;
+        }
+        #soundBox {
+          min-width: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="title">
+          <canvas id="bakercat"></canvas>
+          <h1>Shwimp’s <b>Midnight Bakery</b></h1>
+        </div>
+        <div class="actions">
+          <div class="hud">
+            <div class="stat" title="Orders served">
+              <canvas id="treat"></canvas><span id="count">0 / 12</span>
+            </div>
+            <div class="stat" title="Coins"><canvas id="coin"></canvas><span id="score">000</span></div>
+            <div class="stat" title="Shift time">
+              <canvas id="moon"></canvas><span id="clock">0:00</span>
+            </div>
+          </div>
+          <div id="soundWrap">
+            <button
+              id="sound"
+              title="Audio settings"
+              aria-label="Audio settings"
+              aria-controls="soundBox"
+              aria-expanded="false"
+            >
+              <canvas></canvas>
+            </button>
+            <div id="soundBox" class="hud" hidden>
+              <div style="width: 100%">
+                <label class="row" for="volume">Music <output id="percent"></output></label>
+                <input id="volume" type="range" min="0" max="100" aria-label="Music volume" />
+                <button id="effects"><span></span></button>
+              </div>
+            </div>
+          </div>
+          <button id="pause" title="Pause and help (P)" aria-label="Pause and help">
+            <canvas></canvas>
+          </button>
+        </div>
+      </header>
+      <div id="frame">
+        <div
+          id="board"
+          role="group"
+          aria-label="Move with arrows or WASD, or tap to walk. Collect pastries below and bring them to matching cats above."
+        >
+          <div id="playfield"></div>
+        </div>
+        <div id="panel" hidden>
+          <div class="paper" role="dialog" aria-modal="true" aria-labelledby="headline">
+            <canvas id="friends"></canvas>
+            <h2 id="headline"></h2>
+            <div id="summary"></div>
+            <div class="actions">
+              <button id="again"><span>Resume</span></button
+              ><button id="other"><span>Restart</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <div class="identity">
+          <canvas id="CEO"></canvas>
+          <div>
+            <div id="name">Catherine</div>
+            <div id="say" aria-live="polite">Walk down to a pastry, then up to its cat!</div>
+          </div>
+        </div>
+        <div id="legend">
+          <span class="keys"><b>WASD</b> or <b>Arrows</b> Move &nbsp; <b>Space</b></span>
+          <span class="touch">Tap or drag to move</span>
+          <button id="dash" title="Dash (Space or Shift)"><span>Dash</span></button>
+        </div>
+      </footer>
+    </main>
+    <!-- LICENSES_HERE -->
+    <script>
+      PHASER_HERE
+    </script>
+    <script>
+      const sprites = SPRITES_HERE
+      const track = 'AUDIO_HERE'
+      GAME_HERE
+    </script>
+  </body>
+</html>

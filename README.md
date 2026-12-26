@@ -1,0 +1,63 @@
+# Shwimp’s Midnight Bakery · Tray Dash
+
+**[Play in your browser](https://dills122.github.io/shwimps-midnight-bakery/)** · [Deployment status](https://github.com/dills122/shwimps-midnight-bakery/actions/workflows/pages.yml)
+
+Shwimp promised the entire village a midnight snack. Catherine, her big sister and CEO, has authorized the use of both paws.
+
+[![Shwimp carries a jam star and a bear bun to Catherine’s table in the snowy village bakery](docs/gameplay.png)](https://dills122.github.io/shwimps-midnight-bakery/)
+
+## Your first shift
+
+Walk down to a glowing oven to pick up a pastry. Head up to a cat whose order bubble turns green. Shwimp handles pickup and delivery automatically. Try carrying two treats and serving both before you go back for more.
+
+Serve **12 treats** at your own pace. The clock starts on your first move. Finish the shift to try **Late rush**, where you have 35 seconds to serve 15 treats.
+
+| Action | Keyboard | Mouse or touch |
+| --- | --- | --- |
+| Move | WASD or arrows | Tap a destination or drag to steer |
+| Dash | Space or Shift | Dash button |
+| Pause and help | P or Escape | Pause button |
+| Restart | R while paused or after a shift | Restart or Play again |
+| Sound | M to mute or unmute | Speaker for music volume and effects |
+
+Every delivery recharges your dash. Scores and audio preferences stay in your browser when local storage is available.
+
+## Tips, spills and a very important cat
+
+- Each treat earns 100 coins. Carry two and deliver both before collecting another to double the second tip.
+- Find the crown over **Catherine**. Bring both treats together for a 400-coin royal tray, including a 100-coin bonus. Two separate trips work too.
+- Catch the golden yarn for 150 coins. Dash through jam for 25 coins, or walk around it. Stepping in a spill costs 20 coins and slows you briefly. Dash to shake it off.
+- Stop at the wrong cat with a loaded tray and your next tip drops by 25 coins. You keep your treats. The penalty cannot stack, and passing by is safe.
+- Finish without sticky paws or wrong stops for a **Spotless** shift. Earn 5 coins per second saved under a minute in the regular shift, or 10 per second left in Late rush.
+
+## Build and play offline
+
+Use Node.js 22 and npm. Run these commands from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run check
+```
+
+Open `dist/index.html` in a browser. That one file includes the sprites, soundtrack, font, game engine and dependency notices. You can copy it to another computer and play offline. After editing the sources, run `npm run build` to rebuild.
+
+| File | Purpose |
+| --- | --- |
+| [src/game.js](src/game.js) | Phaser scene, orders, movement, scoring, sound and effects |
+| [src/bakery.js](src/bakery.js) | Village, bakery and ovens |
+| [src/pixel.js](src/pixel.js) | Drawing tools, pastries and chef’s hat |
+| [src/index.html](src/index.html) | Layout, controls and build placeholders |
+| [scripts/build.cjs](scripts/build.cjs) | Standalone HTML builder |
+| [assets](assets) | Cat sprites and soundtrack |
+
+## Deployment
+
+[GitHub Actions](.github/workflows/pages.yml) checks pull requests targeting `main`. Pushes to `main` build the game and publish the contents of `dist/` to GitHub Pages. You can also run the workflow manually from `main`. To deploy a fork, select **GitHub Actions** under **Settings → Pages**.
+
+## Credits and rights
+
+- Shwimp and the cat sprites come from the Shwimp Valley v1 collection, used with permission.
+- **Oven Mittens** is an original instrumental made with Sound and edited into a 40-second loop.
+- [Phaser](https://phaser.io/) and [EventEmitter3](https://github.com/primus/eventemitter3) use the MIT license. [Jersey 10](https://github.com/scfried/soft-type-jersey) uses the SIL Open Font License 1.1. The standalone game includes their license texts.
+
+See [NOTICE.md](NOTICE.md) for the rights notice. No additional reuse rights are granted for the original game, artwork, music or gameplay screenshot.

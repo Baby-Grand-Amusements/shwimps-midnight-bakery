@@ -1,0 +1,19 @@
+{
+  "name": "shwimps-midnight-bakery",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "A cozy pixel-art bakery game. Carry treats, dodge jam spills and serve a royal tray to Catherine.",
+  "repository": "github:dills122/shwimps-midnight-bakery",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node --check src/pixel.js && node --check src/bakery.js && node --check src/game.js && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource/jersey-10": "6.0.0",
+    "phaser": "3.90.0"
+  }
+}
