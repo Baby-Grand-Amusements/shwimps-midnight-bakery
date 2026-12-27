@@ -63,6 +63,9 @@ let interior,
   fxEnabled = true,
   volume = 45,
   muted = false
+// The shared scoreboards. Offline, a shift waits on this device and the game carries on as usual.
+const scores = ShwimpScores.create({ game: 'shwimps-midnight-bakery' })
+let run
 const audioKey = 'midnightBakeryAudio',
   highKey = 'trayDashJamBest'
 try {
@@ -320,6 +323,7 @@ function reset(level = 0) {
 function begin() {
   if (mode === 'ready') {
     mode = 'play'
+    run = scores.start()
     say(
       variant ? 'Grab two treats per trip for extra tips!' : 'Walk down to a treat, then up to its cat!',
       4
@@ -634,7 +638,10 @@ function showPanel(title, body, primary, secondary) {
   $('summary').innerHTML = body
   $('again').firstElementChild.textContent = primary
   $('other').firstElementChild.textContent = secondary
+  $('panel').classList.remove('later')
+  $('panel').classList.toggle('won', mode === 'end' && finished)
   $('panel').hidden = false
+  document.querySelector('.paper').scrollTop = 0
   $('dash').disabled = true
   keys.clear()
   taps.clear()
@@ -657,6 +664,12 @@ function endShift(won) {
       pop(52 + 61 * i, 90 + 24 * sin(i), pick(lightColors), 19)
       ding(810 + i * 76, 1270 + i * 96, 0.23, i * 0.08, 0.043)
     }
+    const board = variant ? 'rush' : 'cozy'
+    run.finish({ [board]: score })
+    // Laid out now but not seen until the cheering is over, so the scores are in by then.
+    document.querySelector('score-board').setAttribute('board', board)
+    $('panel').classList.add('won', 'later')
+    $('panel').hidden = false
   } else {
     timer = 0
     say('The bakery opens again tomorrow, little sister.', Infinity)
@@ -835,6 +848,11 @@ function bind() {
       return
     }
     if (k === 'KeyR' && ['end', 'paused'].includes(mode)) {
+      reset(variant)
+      return
+    }
+    // Choosing a name or a scoreboard leaves nothing focused. Enter still means another shift.
+    if (k === 'Enter' && mode === 'end' && document.activeElement === document.body) {
       reset(variant)
       return
     }

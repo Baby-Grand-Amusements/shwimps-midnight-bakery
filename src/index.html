@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover" />
     <title>Shwimp’s Midnight Bakery · Tray Dash</title>
     <style>
       @font-face {
@@ -240,6 +240,7 @@
       }
       #panel {
         display: grid;
+        grid-template: 100% / 100%;
         place-items: center;
         background: #210e22b8;
         z-index: 4;
@@ -289,6 +290,65 @@
         justify-content: center;
         gap: 6em;
         margin-top: 9em;
+      }
+      /* A finished shift shows the scoreboard beside the result, or below it on an upright phone.
+         The paper is always as tall as with the name form open, so it keeps still when that closes. */
+      #panel.later {
+        visibility: hidden;
+      }
+      .won .paper {
+        width: 404em;
+        max-width: calc(100% - 10em);
+        min-height: min(188em, 100% - 10em);
+        max-height: calc(100% - 10em);
+        padding: 6em 9em;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 8em;
+        align-items: center;
+      }
+      .won .paper button {
+        flex: 1;
+        min-width: 0;
+      }
+      #friends {
+        max-width: 100%;
+      }
+      #ranks {
+        display: none;
+        gap: 4em;
+      }
+      .won #ranks {
+        display: grid;
+      }
+      score-board,
+      score-entry {
+        --score-font: Jersey, monospace;
+        --score-size: max(8.6em, 14px);
+        --score-text: #fff3ce;
+        --score-muted: #eab79a;
+        --score-surface: #3a1a26;
+        --score-line: #97493f;
+        --score-accent: #ffcf60;
+        --score-on-accent: #592023;
+        --score-radius: 0.3em;
+        --score-gap: 0.5em;
+        text-align: left;
+      }
+      score-board::part(title) {
+        color: var(--gold);
+        font-size: 1.15em;
+      }
+      score-board::part(rank),
+      score-board::part(name),
+      score-board::part(value) {
+        padding-block: 0.1em;
+      }
+      score-board::part(me) {
+        background: #743444;
       }
       #soundWrap {
         position: relative;
@@ -352,6 +412,19 @@
       @media (max-height: 500px) and (orientation: landscape) {
         .paper {
           font-size: 1.3em;
+        }
+        .won .paper {
+          width: 100%;
+          min-height: calc(100% - 10em);
+        }
+        /* The scoreboard scrolls. The result and its buttons stay put. */
+        .won #ranks {
+          align-self: start;
+        }
+        .won #card {
+          position: sticky;
+          top: 0;
+          align-self: start;
         }
         #say {
           font-size: 11.5em;
@@ -438,8 +511,20 @@
         .paper p {
           font-size: 11.4em;
         }
+        .won .paper {
+          width: 88vw;
+          min-height: min(365em, 100% - 10em);
+          grid-template-columns: minmax(0, 1fr);
+          align-content: start;
+        }
         #soundBox {
           min-width: 180px;
+        }
+      }
+      /* Phones zoom in on anything smaller when it is tapped. */
+      @media (pointer: coarse) {
+        score-entry::part(input) {
+          font-size: 16px;
         }
       }
     </style>
@@ -494,12 +579,18 @@
         </div>
         <div id="panel" hidden>
           <div class="paper" role="dialog" aria-modal="true" aria-labelledby="headline">
-            <canvas id="friends"></canvas>
-            <h2 id="headline"></h2>
-            <div id="summary"></div>
-            <div class="actions">
-              <button id="again"><span>Resume</span></button
-              ><button id="other"><span>Restart</span></button>
+            <div id="card">
+              <canvas id="friends"></canvas>
+              <h2 id="headline"></h2>
+              <div id="summary"></div>
+              <div class="actions">
+                <button id="again"><span>Resume</span></button
+                ><button id="other"><span>Restart</span></button>
+              </div>
+            </div>
+            <div id="ranks">
+              <score-entry game="shwimps-midnight-bakery"></score-entry>
+              <score-board game="shwimps-midnight-bakery" board="cozy" rows="3"></score-board>
             </div>
           </div>
         </div>

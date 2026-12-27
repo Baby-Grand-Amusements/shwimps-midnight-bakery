@@ -20,7 +20,7 @@ Serve **12 treats** at your own pace. The clock starts on your first move. Finis
 | Restart | R while paused or after a shift | Restart or Play again |
 | Sound | M to mute or unmute | Speaker for music volume and effects |
 
-Every delivery recharges your dash. Scores and audio preferences stay in your browser when local storage is available.
+Every delivery recharges your dash. Your best scores and audio preferences are kept in your browser when local storage is available.
 
 ## Tips, spills and a very important cat
 
@@ -30,9 +30,20 @@ Every delivery recharges your dash. Scores and audio preferences stay in your br
 - Stop at the wrong cat with a loaded tray and your next tip drops by 25 coins. You keep your treats. The penalty cannot stack, and passing by is safe.
 - Finish without sticky paws or wrong stops for a **Spotless** shift. Earn 5 coins per second saved under a minute in the regular shift, or 10 per second left in Late rush.
 
+## High scores
+
+Finish a shift to land on a public scoreboard for today, this week and all time. The **Cozy shift** and **Late rush** each have their own. It appears beside your result.
+
+- **A name is optional.** The game asks after your first finished shift, never before you play. Choose **Skip** and the score stays on your device.
+- **Everyone can see your name and scores**, so don't use your full name. **Change name** beside your result also lets you remove all your scores.
+- **One name works in every game** on this site that shares these scoreboards.
+- **The game plays the same without a connection.** Your own bests are always kept on your device. A shift that started online and couldn't be posted is sent the next time you open the game, if that is within a day.
+
+The game contacts `scores.shwimp.dev` when it shows a scoreboard, starts a shift or posts a score. If you choose a name, the service stores that name, your best scores, and your shifts from the last 7 days. It also keeps a scrambled fingerprint of your network and browser type for 30 days, to limit spam and to recognize you if you clear your browser. It never stores your network address.
+
 ## Play offline
 
-[Download the standalone HTML file](https://github.com/dills122/shwimps-midnight-bakery/releases/latest/download/shwimps-midnight-bakery.html) and open it in a desktop browser. You can play without installing anything. The offline and hosted games keep separate saves.
+[Download the standalone HTML file](https://github.com/dills122/shwimps-midnight-bakery/releases/latest/download/shwimps-midnight-bakery.html) and open it in a desktop browser. You can play without installing anything. Only the public scoreboards need a connection. The offline and hosted games keep separate saves.
 
 ## Build from source
 
@@ -53,6 +64,9 @@ Open `dist/index.html` in a browser. That one file includes the sprites, soundtr
 | [src/index.html](src/index.html) | Layout, controls and build placeholders |
 | [scripts/build.cjs](scripts/build.cjs) | Standalone HTML builder |
 | [assets](assets) | Cat sprites and soundtrack |
+| [vendor](vendor) | A built copy of the scoreboard library |
+
+The scoreboard library has its own repository. To update it, run `npm run build` there and copy `dist/shwimp-scores.js` to `vendor/`. That repository's browser tests also play this game.
 
 ## Deployment
 
@@ -62,7 +76,7 @@ Open `dist/index.html` in a browser. That one file includes the sprites, soundtr
 
 - Shwimp and the cat sprites come from the Shwimp Valley v1 collection, used with permission.
 - **Oven Mittens** is an original instrumental made with Sound and edited into a 40-second loop.
-- [Phaser](https://phaser.io/) and [EventEmitter3](https://github.com/primus/eventemitter3) use the MIT license. [Jersey 10](https://github.com/scfried/soft-type-jersey) uses the SIL Open Font License 1.1. The standalone game includes their license texts.
+- [Phaser](https://phaser.io/) and [EventEmitter3](https://github.com/primus/eventemitter3) use the MIT license, and so does the scoreboard library, shwimp-scores. [Jersey 10](https://github.com/scfried/soft-type-jersey) uses the SIL Open Font License 1.1. The standalone game includes their license texts.
 
 ## License
 

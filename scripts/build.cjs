@@ -40,11 +40,18 @@ const files = {
       read(phaser + 'LICENSE.md'),
       read(dependencies + 'eventemitter3/LICENSE'),
       read(font + 'LICENSE'),
+      'shwimp-scores',
+      read('vendor/shwimp-scores.LICENSE.txt'),
     ].join('\n\n') +
     '\n',
   PHASER_HERE: read(phaser + 'dist/phaser.min.js'),
   AUDIO_HERE: 'data:audio/mpeg;base64,' + pack('assets/OvenMittens.mp3'),
-  GAME_HERE: ['pixel', 'bakery', 'game'].map((name) => read('src/' + name + '.js')).join('\n'),
+  // Semicolons on both sides, or the lines around it would run into the library.
+  GAME_HERE:
+    ';\n' +
+    read('vendor/shwimp-scores.js') +
+    '\n;\n' +
+    ['pixel', 'bakery', 'game'].map((name) => read('src/' + name + '.js')).join('\n'),
 }
 let html = read('src/index.html')
 for (const [marker, source] of Object.entries(files)) {
