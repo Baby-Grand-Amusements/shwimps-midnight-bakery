@@ -1,10 +1,10 @@
 # Shwimp’s Midnight Bakery · Tray Dash
 
-**[Play in your browser](https://dills122.github.io/shwimps-midnight-bakery/)** · [Download for offline play](https://github.com/dills122/shwimps-midnight-bakery/releases/latest/download/shwimps-midnight-bakery.html) · [Deployment status](https://github.com/dills122/shwimps-midnight-bakery/actions/workflows/pages.yml)
+**[Play in your browser](https://baby-grand-amusements.github.io/shwimps-midnight-bakery/)** · [Download for offline play](https://github.com/dills122/shwimps-midnight-bakery/releases/latest/download/shwimps-midnight-bakery.html) · [Deployment status](https://github.com/dills122/shwimps-midnight-bakery/actions/workflows/pages.yml)
 
 Shwimp promised the entire village a midnight snack. Catherine, her big sister and CEO, has authorized the use of both paws.
 
-[![Shwimp carries a jam star and a bear bun to Catherine’s table in the snowy village bakery](docs/gameplay.png)](https://dills122.github.io/shwimps-midnight-bakery/)
+[![Shwimp carries a jam star and a bear bun to Catherine’s table in the snowy village bakery](docs/gameplay.png)](https://baby-grand-amusements.github.io/shwimps-midnight-bakery/)
 
 ## Your first shift
 
